@@ -1,0 +1,68 @@
+/* src/index.css */
+@import "tailwindcss";
+
+/* Tailwind's dark: variant will now follow a "dark" class on <html>
+   (instead of the OS setting), so our toggle can control it. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 1. Theme-aware values: these change between light and dark. */
+:root {
+  --bg: #f1f3f6;
+  --surface: #ffffff;
+  --ink: #1c1f2e;
+  --muted: #5f6578;
+  --border: #e3e6ee;
+  --success-ink: #11703a;
+  --warning-ink: #8a5a00;
+  --danger-ink: #b4232a;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #17181d;
+  --surface: #202229;
+  --ink: #f1f2f7;
+  --muted: #a3a8bb;
+  --border: #30333d;
+  --success-ink: #4ade80;
+  --warning-ink: #fbbf24;
+  --danger-ink: #f87171;
+}
+
+/* 2. Expose them to Tailwind. "inline" tells Tailwind to keep the
+   var() reference, so the colors can switch when .dark is added. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-success-ink: var(--success-ink);
+  --color-warning-ink: var(--warning-ink);
+  --color-danger-ink: var(--danger-ink);
+}
+
+/* 3. Fixed values: the same in both themes. */
+@theme {
+  --color-sidebar: #2b2d31;
+  --color-sidebar-ink: #c9ccd3;
+  --color-accent: #3b6fd8;
+  --color-accent-hover: #2f5bb8;
+  --color-accent-soft: #dbe7fb;
+  --color-success: #1f9d5c;
+  --color-warning: #b7791f;
+  --color-danger: #d23c42;
+  --radius-card: 1rem;
+  /* Chart palette: income/expense use 1 and 4 (blue and amber stay
+     distinguishable for most color-blind viewers). */
+  --color-chart-1: #3b6fd8;
+  --color-chart-2: #8b5cf6;
+  --color-chart-3: #0d9488;
+  --color-chart-4: #d97706;
+  --color-chart-5: #db2777;
+  --color-chart-6: #64748b;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
